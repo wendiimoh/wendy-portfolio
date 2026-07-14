@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: white;
+  font-family: Inter, Arial, sans-serif;
+  background: linear-gradient(
+    135deg,
+    #020617 0%,
+    #0f172a 35%,
+    #111827 100%
+  );
+  overflow-x: hidden;
+}
+
+section {
+  padding: 100px 8%;
+}
