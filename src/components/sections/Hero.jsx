@@ -1,8 +1,4 @@
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import TEXT_TRANSITION, {
-  presets,
-} from "react-text-transition";
 
 import portfolio from "../../data/portfolio";
 import { techStack } from "../../data/techStack";
@@ -13,59 +9,62 @@ import StatCard from "../common/StatCard";
 import TechBadge from "../common/TechBadge";
 
 function Hero() {
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIndex((i) => (i + 1) % portfolio.roles.length);
-    }, 2500);
-
-    return () => clearInterval(interval);
-  }, []);
-
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center py-24"
+      className="relative min-h-screen flex items-center pt-32 pb-24 overflow-hidden"
     >
+      {/* Background Glow */}
+
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute top-20 left-20 h-72 w-72 rounded-full bg-sky-500/10 blur-3xl"></div>
+
+        <div className="absolute bottom-20 right-20 h-72 w-72 rounded-full bg-violet-500/10 blur-3xl"></div>
+      </div>
+
       <Container>
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-20 items-center">
 
           {/* LEFT */}
 
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 35 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.7 }}
           >
-            <span className="inline-flex items-center gap-2 rounded-full border border-green-600 bg-green-500/10 px-4 py-2 text-sm text-green-400 mb-8">
+            <span className="inline-flex items-center rounded-full border border-green-500/30 bg-green-500/10 px-4 py-2 text-sm text-green-400">
               🟢 {portfolio.availability}
             </span>
 
-            <p className="text-sky-400 text-lg mb-4">
+            <p className="mt-8 text-sky-400 text-lg">
               Hello, I'm
             </p>
 
-            <h1 className="text-5xl md:text-7xl font-black leading-tight">
+            <h1 className="mt-2 text-5xl md:text-7xl font-black tracking-tight leading-tight">
               {portfolio.name}
             </h1>
 
-            <h2 className="text-2xl text-slate-300 mt-5">
+            <h2 className="mt-5 text-2xl text-slate-300">
               {portfolio.title}
             </h2>
 
-            <div className="text-sky-400 text-2xl font-semibold mt-6 h-10">
-              <TEXT_TRANSITION springConfig={presets.gentle}>
-                {portfolio.roles[index]}
-              </TEXT_TRANSITION>
+            <div className="mt-8 flex flex-wrap gap-3">
+              {portfolio.roles.map((role) => (
+                <span
+                  key={role}
+                  className="rounded-full border border-sky-500/20 bg-sky-500/10 px-4 py-2 text-sm text-sky-300"
+                >
+                  {role}
+                </span>
+              ))}
             </div>
 
-            <p className="text-slate-400 leading-8 mt-8 max-w-xl">
+            <p className="mt-8 max-w-xl text-lg leading-8 text-slate-400">
               {portfolio.intro}
             </p>
 
-            <div className="flex flex-wrap gap-4 mt-10">
-              <Button href="#projects">
+            <div className="mt-10 flex flex-wrap gap-4">
+              <Button href="#featured-project">
                 View My Work
               </Button>
 
@@ -77,7 +76,7 @@ function Hero() {
               </Button>
             </div>
 
-            <div className="flex flex-wrap gap-3 mt-12">
+            <div className="mt-14 flex flex-wrap gap-3">
               {techStack.map((tech) => (
                 <TechBadge
                   key={tech.name}
@@ -93,14 +92,18 @@ function Hero() {
           <motion.div
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.3 }}
-            className="flex flex-col gap-6"
+            transition={{ delay: 0.2 }}
           >
-            <div className="aspect-square rounded-full border border-slate-700 bg-slate-900 flex items-center justify-center text-7xl font-bold text-sky-400">
-              WM
+            <div className="relative">
+
+              <div className="mx-auto flex h-80 w-80 items-center justify-center rounded-full border border-slate-700 bg-slate-900 text-8xl font-black text-sky-400 shadow-2xl">
+                WM
+              </div>
+
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="mt-10 grid grid-cols-2 gap-4">
+
               {portfolio.stats.map((stat) => (
                 <StatCard
                   key={stat.label}
@@ -109,7 +112,9 @@ function Hero() {
                   label={stat.label}
                 />
               ))}
+
             </div>
+
           </motion.div>
 
         </div>

@@ -2,25 +2,31 @@ function Button({
   children,
   href,
   variant = "primary",
-  target = "_self",
 }) {
-  const base =
-    "px-6 py-3 rounded-xl font-semibold transition-all duration-300 inline-flex items-center justify-center";
-
   const styles = {
     primary:
-      "bg-sky-500 hover:bg-sky-600 text-white",
+      "bg-sky-500 hover:bg-sky-400 text-slate-950",
 
     secondary:
-      "border border-sky-500 hover:bg-sky-500 text-white",
+      "border border-slate-600 hover:border-sky-500 hover:bg-slate-900",
   };
 
   return (
     <a
       href={href}
-      target={target}
-      rel="noreferrer"
-      className={`${base} ${styles[variant]}`}
+      className={`
+        inline-flex
+        items-center
+        justify-center
+        rounded-2xl
+        px-7
+        py-4
+        font-semibold
+        transition-all
+        duration-300
+        hover:-translate-y-1
+        ${styles[variant]}
+      `}
     >
       {children}
     </a>

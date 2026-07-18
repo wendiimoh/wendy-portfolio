@@ -11,6 +11,9 @@ import Services from "./components/sections/Services";
 import WhyHireMe from "./components/sections/WhyHireMe";
 import Education from "./components/sections/Education";
 import Contact from "./components/sections/Contact";
+import FeaturedProject from "./components/sections/FeaturedProject";
+import Documents from "./components/sections/Documents";
+import Footer from "./components/layout/Footer";
 function App() {
   return (
     <>
@@ -21,13 +24,16 @@ function App() {
         <WhyHireMe/>
         <About />
         <Skills />
+        <FeaturedProject />
         <Experience />
         <Services/>
         <Projects />
         <CurrentlyLearning/>
         <Education />
+        <Documents/>
         <Contact />
       </main>
+      <Footer />
     </>
   );
 }

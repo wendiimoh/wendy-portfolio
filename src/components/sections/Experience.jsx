@@ -1,49 +1,120 @@
 import { motion } from "framer-motion";
-import { experience } from "../../data/experience";
+import {
+  FaBriefcase,
+  FaMapMarkerAlt,
+  FaCalendarAlt,
+  FaCheckCircle,
+} from "react-icons/fa";
+
+import Container from "../common/Container";
+import SectionTitle from "../common/SectionTitle";
+
+const experience = [
+  {
+    company: "Mohapi Training Solutions",
+    role: "Student Accommodation Administrator",
+    period: "2025 - Present",
+    location: "South Africa",
+    responsibilities: [
+      "Managed student accommodation administration and tenant records.",
+      "Handled tenant communication and support.",
+      "Coordinated day-to-day accommodation operations.",
+      "Maintained accurate documentation and reporting.",
+    ],
+  },
+  {
+    company: "Bakgwetsi ba Katlego",
+    role: "Restaurant Operations Assistant",
+    period: "2023 - 2025",
+    location: "South Africa",
+    responsibilities: [
+      "Delivered excellent customer service.",
+      "Assisted with daily restaurant operations.",
+      "Worked effectively within a fast-paced team.",
+      "Handled cash and point-of-sale transactions.",
+    ],
+  },
+];
 
 function Experience() {
   return (
-    <section id="experience" className="min-h-screen">
-      <div className="max-w-6xl mx-auto">
+    <section id="experience" className="py-24">
+      <Container>
+        <SectionTitle
+          title="Professional Experience"
+          subtitle="Experience that strengthened my communication, organisation and problem-solving skills."
+        />
 
-        <h2 className="text-5xl font-bold text-sky-400 mb-16">
-          Experience
-        </h2>
-
-        <div className="relative border-l-2 border-sky-500 ml-6">
-
+        <div className="space-y-8">
           {experience.map((job, index) => (
             <motion.div
-              key={job.title}
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ delay: index * 0.2 }}
+              key={job.company}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="mb-16 ml-10"
+              transition={{ delay: index * 0.15 }}
+              className="rounded-3xl border border-slate-700 bg-slate-900/60 p-8 hover:border-sky-500 transition-all duration-300"
             >
-              <span className="absolute -left-3 w-6 h-6 bg-sky-400 rounded-full"></span>
+              <div className="flex flex-col lg:flex-row lg:justify-between gap-8">
 
-              <p className="text-sky-400 font-semibold">
-                {job.year}
-              </p>
+                {/* Left */}
 
-              <h3 className="text-2xl font-bold mt-2">
-                {job.title}
-              </h3>
+                <div className="lg:w-1/3">
 
-              <h4 className="text-gray-400 mb-4">
-                {job.company}
-              </h4>
+                  <div className="flex items-center gap-3 text-sky-400 mb-3">
+                    <FaBriefcase />
+                    <span className="font-semibold">
+                      {job.role}
+                    </span>
+                  </div>
 
-              <p className="text-gray-300 leading-7">
-                {job.description}
-              </p>
+                  <h3 className="text-2xl font-bold">
+                    {job.company}
+                  </h3>
+
+                  <div className="flex items-center gap-2 mt-4 text-slate-400">
+                    <FaCalendarAlt />
+                    <span>{job.period}</span>
+                  </div>
+
+                  <div className="flex items-center gap-2 mt-2 text-slate-400">
+                    <FaMapMarkerAlt />
+                    <span>{job.location}</span>
+                  </div>
+
+                </div>
+
+                {/* Right */}
+
+                <div className="lg:w-2/3">
+
+                  <h4 className="text-lg font-semibold mb-5">
+                    Key Responsibilities
+                  </h4>
+
+                  <div className="space-y-4">
+                    {job.responsibilities.map((item) => (
+                      <div
+                        key={item}
+                        className="flex items-start gap-3"
+                      >
+                        <FaCheckCircle className="text-green-400 mt-1" />
+
+                        <p className="text-slate-400 leading-7">
+                          {item}
+                        </p>
+
+                      </div>
+                    ))}
+                  </div>
+
+                </div>
+
+              </div>
             </motion.div>
           ))}
-
         </div>
-
-      </div>
+      </Container>
     </section>
   );
 }
