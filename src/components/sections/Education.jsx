@@ -10,6 +10,12 @@ import SectionTitle from "../common/SectionTitle";
 
 const education = [
   {
+    qualification: "Postgraduate Diploma in Information Technology",
+    institution: "Central University of Technology",
+    year: "2026",
+    status: "Completed · Results available · Certificate pending graduation in 2027",
+  },
+  {
     qualification: "Advanced Diploma in Information Technology",
     institution: "Central University of Technology",
     year: "2025",
@@ -35,40 +41,40 @@ function Education() {
       <Container>
         <SectionTitle
           title="Education & Qualifications"
-          subtitle="My academic journey and qualifications."
+          subtitle="A strong academic foundation in information technology, software development and applied problem solving."
         />
 
-        <div className="grid gap-8 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {education.map((item, index) => (
             <motion.div
               key={item.qualification}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.15 }}
-              className="rounded-3xl border border-slate-700 bg-slate-900/60 p-8 hover:border-sky-500 transition-all duration-300"
+              transition={{ delay: index * 0.1 }}
+              className="rounded-2xl border border-white/10 bg-slate-900/60 p-7 shadow-lg shadow-black/10 transition duration-300 hover:-translate-y-1 hover:border-teal-400/50"
             >
-              <div className="w-16 h-16 rounded-2xl bg-sky-500/10 flex items-center justify-center mb-6">
-                <FaGraduationCap className="text-3xl text-sky-400" />
+              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-teal-400/20 bg-teal-400/10">
+                <FaGraduationCap className="text-2xl text-teal-300" />
               </div>
 
-              <h3 className="text-2xl font-bold leading-tight">
+              <h3 className="text-xl font-bold leading-snug text-white">
                 {item.qualification}
               </h3>
 
-              <div className="flex items-center gap-2 mt-6 text-slate-400">
-                <FaUniversity />
+              <div className="mt-5 flex items-center gap-2 text-sm text-slate-400">
+                <FaUniversity className="text-teal-300" />
                 <span>{item.institution}</span>
               </div>
 
-              <div className="flex items-center gap-2 mt-3 text-slate-400">
-                <FaCalendarAlt />
+              <div className="mt-2 flex items-center gap-2 text-sm text-slate-400">
+                <FaCalendarAlt className="text-teal-300" />
                 <span>{item.year}</span>
               </div>
 
-              <div className="mt-6 inline-flex rounded-full bg-green-500/10 border border-green-500/30 px-4 py-2 text-green-400 text-sm">
+              <p className="mt-5 inline-flex rounded-full border border-teal-400/20 bg-teal-400/10 px-3 py-2 text-xs font-medium leading-relaxed text-teal-200">
                 {item.status}
-              </div>
+              </p>
             </motion.div>
           ))}
         </div>
