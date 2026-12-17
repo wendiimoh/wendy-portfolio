@@ -7,8 +7,8 @@ const links = [
   { name: "Home", to: "home" },
   { name: "About", to: "about" },
   { name: "Skills", to: "skills" },
-  { name: "Projects", to: "featured-project" },
-  { name: "Journey", to: "career" },
+  { name: "Projects", to: "projects" },
+  { name: "Experience", to: "experience" },
   { name: "Contact", to: "contact" },
 ];
 
