@@ -1,168 +1,34 @@
 import { motion } from "framer-motion";
-import {
-  FaGithub,
-  FaExternalLinkAlt,
-  FaCheckCircle,
-} from "react-icons/fa";
-
+import { FaCheckCircle } from "react-icons/fa";
 import Container from "../common/Container";
 import SectionTitle from "../common/SectionTitle";
-import Button from "../common/Button";
+import featuredProject from "../../data/featuredProject";
 
 function FeaturedProject() {
   return (
-    <section
-      id="featured-project"
-      className="py-24"
-    >
+    <section id="featured-project" className="py-24">
       <Container>
-        <SectionTitle
-          title="Featured Project"
-          subtitle="A project that showcases my ability to build practical software solutions."
-        />
-
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="grid lg:grid-cols-2 gap-14 items-center rounded-3xl border border-slate-700 bg-slate-900/60 p-8"
-        >
-          {/* LEFT */}
-
-          <div className="flex items-center justify-center rounded-3xl bg-gradient-to-br from-sky-500/20 to-violet-500/20 min-h-[420px]">
-
-            <div className="text-center">
-
-              <h2 className="text-5xl font-black text-sky-400">
-                EduSupply
-              </h2>
-
-              <p className="mt-4 text-slate-300">
-                Screenshot Coming Soon
-              </p>
-
+        <SectionTitle title="Project spotlight" subtitle="A closer look at one of the application concepts in my portfolio." />
+        <motion.article initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="overflow-hidden rounded-[2rem] border border-white/10 bg-slate-900/65">
+          <div className="grid lg:grid-cols-[0.85fr_1.15fr]">
+            <div className="flex min-h-[320px] flex-col justify-between bg-gradient-to-br from-teal-400/20 via-cyan-500/10 to-slate-900 p-8 sm:p-10">
+              <span className="w-fit rounded-full border border-teal-300/20 bg-slate-950/40 px-3 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-teal-200">Application concept</span>
+              <div><p className="font-mono text-sm text-teal-200">01 / Featured work</p><h3 className="mt-4 text-4xl font-black text-white">EduSupply<br /><span className="text-teal-300">Connect</span></h3><p className="mt-4 max-w-sm text-slate-300">{featuredProject.tagline}</p></div>
+              <p className="font-mono text-xs text-slate-400">React · Node.js · MySQL</p>
             </div>
-
-          </div>
-
-          {/* RIGHT */}
-
-          <div>
-
-            <span className="rounded-full bg-sky-500/10 px-4 py-2 text-sky-300">
-              Full Stack Web Application
-            </span>
-
-            <h2 className="mt-6 text-4xl font-bold">
-              EduSupply Connect
-            </h2>
-
-            <p className="mt-6 text-slate-400 leading-8">
-              EduSupply Connect is a procurement platform
-              that connects schools with suppliers through
-              a simple and modern web application.
-            </p>
-
-            <div className="mt-10">
-
-              <h3 className="text-xl font-semibold mb-4">
-                The Problem
-              </h3>
-
-              <p className="text-slate-400 leading-8">
-                Schools often struggle to manage procurement
-                requests efficiently while suppliers have
-                limited visibility of opportunities.
-              </p>
-
-            </div>
-
-            <div className="mt-10">
-
-              <h3 className="text-xl font-semibold mb-4">
-                My Solution
-              </h3>
-
-              <p className="text-slate-400 leading-8">
-                I designed and developed a full-stack platform
-                where schools can post requests,
-                suppliers can submit quotations,
-                and administrators can oversee
-                the complete procurement process.
-              </p>
-
-            </div>
-
-            <div className="mt-10">
-
-              <h3 className="text-xl font-semibold mb-5">
-                Key Features
-              </h3>
-
-              <div className="grid gap-4">
-
-                {[
-                  "Secure Authentication",
-                  "Tender Management",
-                  "Quotation Submission",
-                  "Admin Dashboard",
-                  "Responsive Interface",
-                ].map((feature) => (
-                  <div
-                    key={feature}
-                    className="flex items-center gap-3"
-                  >
-                    <FaCheckCircle className="text-green-400" />
-
-                    <span>{feature}</span>
-
-                  </div>
-                ))}
-
+            <div className="p-8 sm:p-10">
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-teal-300">The idea</p>
+              <h3 className="mt-3 text-2xl font-bold text-white">{featuredProject.title}</h3>
+              <p className="mt-4 leading-8 text-slate-400">{featuredProject.description}</p>
+              <h4 className="mt-8 text-sm font-semibold uppercase tracking-[0.16em] text-slate-300">Planned platform capabilities</h4>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                {featuredProject.features.map((feature) => <div key={feature} className="flex items-start gap-3 text-sm text-slate-300"><FaCheckCircle className="mt-0.5 shrink-0 text-teal-300" /><span>{feature}</span></div>)}
               </div>
-
+              <div className="mt-8 flex flex-wrap gap-2">{featuredProject.technologies.map((tech) => <span key={tech} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-slate-300">{tech}</span>)}</div>
+              <p className="mt-7 text-xs leading-6 text-slate-500">Project description reflects the current portfolio write-up. Repository and live-demo links will be added once the project URLs are confirmed.</p>
             </div>
-
-            <div className="flex flex-wrap gap-3 mt-10">
-
-              {[
-                "React",
-                "Node.js",
-                "Express",
-                "MySQL",
-                "REST API",
-              ].map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-full border border-slate-700 px-4 py-2 text-sm"
-                >
-                  {tech}
-                </span>
-              ))}
-
-            </div>
-
-            <div className="flex gap-4 mt-10">
-
-              <Button href="#">
-                <FaGithub className="mr-2" />
-                GitHub
-              </Button>
-
-              <Button
-                href="#"
-                variant="secondary"
-              >
-                <FaExternalLinkAlt className="mr-2" />
-                Live Demo
-              </Button>
-
-            </div>
-
           </div>
-
-        </motion.div>
+        </motion.article>
       </Container>
     </section>
   );
